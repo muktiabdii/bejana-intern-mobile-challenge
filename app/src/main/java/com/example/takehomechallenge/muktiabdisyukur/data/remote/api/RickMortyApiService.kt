@@ -20,6 +20,7 @@ interface RickMortyApiService {
 
     @GET("character")
     suspend fun searchCharacters(
-        @Query("name") name: String
+        @Query("name") name: String,
+        @Query("page") page: Int
     ): CharacterResponseDto
 }
