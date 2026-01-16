@@ -14,4 +14,7 @@ object NavDestination {
     const val SEARCH_ROUTE = "search"
     const val SEARCH_QUERY_ARG = "searchQuery"
     const val SEARCH = "$SEARCH_ROUTE/{$SEARCH_QUERY_ARG}"
+
+    // favorite
+    const val FAVORITE = "favorite"
 }

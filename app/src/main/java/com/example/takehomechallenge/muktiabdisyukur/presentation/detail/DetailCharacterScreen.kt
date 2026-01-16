@@ -20,16 +20,15 @@ fun DetailCharacterScreen(
     characterId: Int,
     viewModel: DetailCharacterViewModel,
     onBackClick: () -> Unit,
-    onFavoriteClick: (Character) -> Unit,
     modifier: Modifier = Modifier
 ) {
     val uiState by viewModel.uiState.collectAsStateWithLifecycle()
-    var isFavorite by remember { mutableStateOf(false) }
     val character = uiState.character
 
     // Load character when screen opens
     LaunchedEffect(characterId) {
         viewModel.loadCharacter(characterId)
+        viewModel.checkIsFavorite(characterId)
     }
 
     Scaffold(
@@ -76,10 +75,13 @@ fun DetailCharacterScreen(
             character != null -> {
                 DetailContent(
                     character = character,
-                    isFavorite = isFavorite,
+                    isFavorite = uiState.isFavorite,
                     onFavoriteClick = {
-                        isFavorite = !isFavorite
-                        onFavoriteClick(character)
+                        if (uiState.isFavorite) {
+                            viewModel.removeFavorite(character.id)
+                        } else {
+                            viewModel.addFavorite(character)
+                        }
                     },
                     modifier = Modifier.padding(paddingValues)
                 )

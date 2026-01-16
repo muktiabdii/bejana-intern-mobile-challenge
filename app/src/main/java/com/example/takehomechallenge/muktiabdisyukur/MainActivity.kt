@@ -3,29 +3,30 @@ package com.example.takehomechallenge.muktiabdisyukur
 import android.os.Bundle
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
-import androidx.activity.enableEdgeToEdge
-import androidx.compose.foundation.layout.fillMaxSize
-import androidx.compose.foundation.layout.padding
-import androidx.compose.material3.Scaffold
-import androidx.compose.material3.Text
-import androidx.compose.runtime.Composable
-import androidx.compose.ui.Modifier
-import androidx.compose.ui.tooling.preview.Preview
 import androidx.lifecycle.viewmodel.compose.viewModel
 import androidx.navigation.NavType
 import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 import androidx.navigation.compose.rememberNavController
 import androidx.navigation.navArgument
+import com.example.takehomechallenge.muktiabdisyukur.data.local.room.database.AppDatabase
+import com.example.takehomechallenge.muktiabdisyukur.data.local.source.FavoriteLocalDataSource
 import com.example.takehomechallenge.muktiabdisyukur.data.remote.api.RickMortyApiService
 import com.example.takehomechallenge.muktiabdisyukur.data.remote.network.RetrofitClient
 import com.example.takehomechallenge.muktiabdisyukur.data.repository.CharacterRepositoryImpl
+import com.example.takehomechallenge.muktiabdisyukur.data.repository.FavoriteRepositoryImpl
 import com.example.takehomechallenge.muktiabdisyukur.di.ViewModelFactory
-import com.example.takehomechallenge.muktiabdisyukur.domain.usecase.GetCharactersUseCase
-import com.example.takehomechallenge.muktiabdisyukur.domain.usecase.GetDetailCharacterUseCase
-import com.example.takehomechallenge.muktiabdisyukur.domain.usecase.SearchCharactersUseCase
+import com.example.takehomechallenge.muktiabdisyukur.domain.usecase.character.GetCharactersUseCase
+import com.example.takehomechallenge.muktiabdisyukur.domain.usecase.character.GetDetailCharacterUseCase
+import com.example.takehomechallenge.muktiabdisyukur.domain.usecase.character.SearchCharactersUseCase
+import com.example.takehomechallenge.muktiabdisyukur.domain.usecase.favorite.AddFavoriteUseCase
+import com.example.takehomechallenge.muktiabdisyukur.domain.usecase.favorite.GetFavoriteCharactersUseCase
+import com.example.takehomechallenge.muktiabdisyukur.domain.usecase.favorite.IsFavoriteUseCase
+import com.example.takehomechallenge.muktiabdisyukur.domain.usecase.favorite.RemoveFavoriteUseCase
 import com.example.takehomechallenge.muktiabdisyukur.presentation.detail.DetailCharacterScreen
 import com.example.takehomechallenge.muktiabdisyukur.presentation.detail.DetailCharacterViewModel
+import com.example.takehomechallenge.muktiabdisyukur.presentation.favorite.FavoriteScreen
+import com.example.takehomechallenge.muktiabdisyukur.presentation.favorite.FavoriteViewModel
 import com.example.takehomechallenge.muktiabdisyukur.presentation.home.HomeScreen
 import com.example.takehomechallenge.muktiabdisyukur.presentation.home.HomeScreenViewModel
 import com.example.takehomechallenge.muktiabdisyukur.presentation.search.SearchScreen
@@ -37,17 +38,36 @@ class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
 
+        // ApiService declaration
         val apiService = RetrofitClient.retrofit.create(RickMortyApiService::class.java)
-        val characterRepo = CharacterRepositoryImpl(apiService)
 
+        // LocalDataSource declaration
+        val db = AppDatabase.getDatabase(applicationContext)
+        val favoriteDao = db.favoriteCharacterDao()
+        val favoriteLocalDataSource = FavoriteLocalDataSource(favoriteDao)
+
+        // Repository declaration
+        val characterRepo = CharacterRepositoryImpl(apiService)
+        val favoriteRepo = FavoriteRepositoryImpl(favoriteLocalDataSource)
+
+        // UseCase declaration
         val getCharactersUseCase = GetCharactersUseCase(characterRepo)
         val getDetailCharacterUseCase = GetDetailCharacterUseCase(characterRepo)
         val searchCharactersUseCase = SearchCharactersUseCase(characterRepo)
+        val getFavoriteCharactersUseCase = GetFavoriteCharactersUseCase(favoriteRepo)
+        val addFavoriteUseCase = AddFavoriteUseCase(favoriteRepo)
+        val removeFavoriteUseCase = RemoveFavoriteUseCase(favoriteRepo)
+        val isFavoriteUseCase = IsFavoriteUseCase(favoriteRepo)
 
+        // ViewModelFactory declaration
         val viewModelFactory = ViewModelFactory(
             getCharactersUseCase,
             getDetailCharacterUseCase,
-            searchCharactersUseCase
+            searchCharactersUseCase,
+            getFavoriteCharactersUseCase,
+            addFavoriteUseCase,
+            removeFavoriteUseCase,
+            isFavoriteUseCase
         )
 
         setContent {
@@ -61,9 +81,10 @@ class MainActivity : ComponentActivity() {
 
                     composable(NavDestination.HOME) {
                         val viewModel: HomeScreenViewModel = viewModel(factory = viewModelFactory)
+
                         HomeScreen(
                             viewModel = viewModel,
-                            onFavoriteClick = {  },
+                            onFavoriteClick = { navController.navigate(NavDestination.FAVORITE) },
                             onCharacterClick = { character ->
                                 navController.navigate(
                                     "${NavDestination.CHARACTER_DETAIL_ROUTE}/${character.id}"
@@ -94,8 +115,7 @@ class MainActivity : ComponentActivity() {
                         DetailCharacterScreen(
                             viewModel = viewModel,
                             characterId = characterId,
-                            onBackClick = { navController.popBackStack() },
-                            onFavoriteClick = { }
+                            onBackClick = { navController.popBackStack() }
                         )
                     }
 
@@ -115,6 +135,20 @@ class MainActivity : ComponentActivity() {
 
                         SearchScreen(
                             query = searchQuery,
+                            viewModel = viewModel,
+                            onBackClick = { navController.popBackStack() },
+                            onCharacterClick = { character ->
+                                navController.navigate(
+                                    "${NavDestination.CHARACTER_DETAIL_ROUTE}/${character.id}"
+                                )
+                            }
+                        )
+                    }
+
+                    composable(NavDestination.FAVORITE) {
+                        val viewModel: FavoriteViewModel = viewModel(factory = viewModelFactory)
+
+                        FavoriteScreen(
                             viewModel = viewModel,
                             onBackClick = { navController.popBackStack() },
                             onCharacterClick = { character ->

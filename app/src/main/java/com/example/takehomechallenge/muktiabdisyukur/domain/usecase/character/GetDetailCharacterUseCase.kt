@@ -1,4 +1,4 @@
-package com.example.takehomechallenge.muktiabdisyukur.domain.usecase
+package com.example.takehomechallenge.muktiabdisyukur.domain.usecase.character
 
 import com.example.takehomechallenge.muktiabdisyukur.domain.model.Character
 import com.example.takehomechallenge.muktiabdisyukur.domain.repository.CharacterRepository

@@ -2,7 +2,7 @@ package com.example.takehomechallenge.muktiabdisyukur.presentation.home
 
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
-import com.example.takehomechallenge.muktiabdisyukur.domain.usecase.GetCharactersUseCase
+import com.example.takehomechallenge.muktiabdisyukur.domain.usecase.character.GetCharactersUseCase
 import com.example.takehomechallenge.muktiabdisyukur.domain.model.Character
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.asStateFlow
