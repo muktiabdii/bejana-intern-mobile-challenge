@@ -13,6 +13,7 @@ import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.unit.dp
 import com.example.takehomechallenge.muktiabdisyukur.domain.model.Character
 import com.example.takehomechallenge.muktiabdisyukur.presentation.common.CharacterCard
@@ -55,7 +56,8 @@ fun CharacterList(
                 ) {
                     CircularProgressIndicator(
                         modifier = Modifier.size(32.dp),
-                        strokeWidth = 3.dp
+                        strokeWidth = 3.dp,
+                        color = Color(0xFF6366F1)
                     )
                 }
             }

@@ -5,10 +5,10 @@ import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.font.FontWeight
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.example.takehomechallenge.muktiabdisyukur.domain.model.Character
-import com.example.takehomechallenge.muktiabdisyukur.presentation.common.AppTheme
 import com.example.takehomechallenge.muktiabdisyukur.presentation.common.EmptyState
 import com.example.takehomechallenge.muktiabdisyukur.presentation.common.ErrorState
 import com.example.takehomechallenge.muktiabdisyukur.presentation.common.LoadingState
@@ -46,16 +46,17 @@ fun HomeScreen(
                 title = {
                     Text(
                         text = "Characters",
-                        fontWeight = FontWeight.Bold
+                        fontWeight = FontWeight.Bold,
+                        color = Color.White
                     )
                 },
                 colors = TopAppBarDefaults.topAppBarColors(
-                    containerColor = MaterialTheme.colorScheme.surface,
-                    titleContentColor = MaterialTheme.colorScheme.onSurface
+                    containerColor = Color(0xFF6366F1),
+                    titleContentColor = Color.White
                 )
             )
         },
-        containerColor = AppTheme.backgroundColor,
+        containerColor = Color(0xFFF8FAFC),
         modifier = modifier
     ) { paddingValues ->
         Column(
