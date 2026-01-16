@@ -13,7 +13,6 @@ object AppTheme {
     val cardElevation = 2.dp
     val cardPadding = 16.dp
     val itemSpacing = 12.dp
-    val sectionSpacing = 24.dp
 
     val backgroundColor = Color(0xFFF5F5F5)
     val surfaceColor = Color.White

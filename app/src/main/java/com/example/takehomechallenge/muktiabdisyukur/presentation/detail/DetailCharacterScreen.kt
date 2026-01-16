@@ -9,7 +9,6 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.font.FontWeight
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
-import com.example.takehomechallenge.muktiabdisyukur.domain.model.Character
 import com.example.takehomechallenge.muktiabdisyukur.presentation.detail.comps.DetailContent
 import com.example.takehomechallenge.muktiabdisyukur.presentation.common.ErrorState
 import com.example.takehomechallenge.muktiabdisyukur.presentation.common.LoadingState
@@ -25,7 +24,6 @@ fun DetailCharacterScreen(
     val uiState by viewModel.uiState.collectAsStateWithLifecycle()
     val character = uiState.character
 
-    // Load character when screen opens
     LaunchedEffect(characterId) {
         viewModel.loadCharacter(characterId)
         viewModel.checkIsFavorite(characterId)

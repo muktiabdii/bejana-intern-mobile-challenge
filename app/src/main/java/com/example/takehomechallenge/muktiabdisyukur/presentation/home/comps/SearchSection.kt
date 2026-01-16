@@ -30,7 +30,7 @@ fun SearchSection(
 ) {
     Surface(
         modifier = Modifier.fillMaxWidth(),
-        color = Color(0xFFF9FAFB) // background section
+        color = Color(0xFFF9FAFB)
     ) {
         Row(
             modifier = Modifier
@@ -39,6 +39,7 @@ fun SearchSection(
             horizontalArrangement = Arrangement.spacedBy(12.dp),
             verticalAlignment = Alignment.CenterVertically
         ) {
+
             // Search Field
             OutlinedTextField(
                 value = searchQuery,

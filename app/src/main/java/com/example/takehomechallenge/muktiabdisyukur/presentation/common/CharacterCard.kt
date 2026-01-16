@@ -58,6 +58,7 @@ fun CharacterCard(
             horizontalArrangement = Arrangement.spacedBy(AppTheme.itemSpacing),
             verticalAlignment = Alignment.CenterVertically
         ) {
+
             // Character Image
             AsyncImage(
                 model = imageUrl,

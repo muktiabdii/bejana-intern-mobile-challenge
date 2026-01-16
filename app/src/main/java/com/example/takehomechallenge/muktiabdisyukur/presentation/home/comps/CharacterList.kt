@@ -45,7 +45,6 @@ fun CharacterList(
             )
         }
 
-        // Loading indicator at bottom during pagination
         if (isLoadingMore) {
             item {
                 Box(

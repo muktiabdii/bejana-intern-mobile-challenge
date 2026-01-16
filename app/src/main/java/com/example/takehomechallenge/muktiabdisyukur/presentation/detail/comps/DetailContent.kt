@@ -37,6 +37,7 @@ fun DetailContent(
             .fillMaxSize()
             .verticalScroll(rememberScrollState())
     ) {
+
         // Hero Image Section
         HeroImageSection(
             character = character,
@@ -51,6 +52,7 @@ fun DetailContent(
                 .padding(20.dp),
             verticalArrangement = Arrangement.spacedBy(16.dp)
         ) {
+
             // Status & Species Card
             StatusSpeciesCard(
                 status = character.status,
@@ -92,7 +94,6 @@ fun DetailContent(
     }
 }
 
-// ============= Hero Image Section =============
 @Composable
 private fun HeroImageSection(
     character: Character,
@@ -104,6 +105,7 @@ private fun HeroImageSection(
             .fillMaxWidth()
             .height(480.dp)
     ) {
+
         // Character Image
         AsyncImage(
             model = character.image,
@@ -112,7 +114,6 @@ private fun HeroImageSection(
             contentScale = ContentScale.Crop
         )
 
-        // Gradient Overlay - smoother transition
         Box(
             modifier = Modifier
                 .fillMaxSize()
@@ -164,7 +165,6 @@ private fun HeroImageSection(
     }
 }
 
-// ============= Status & Species Card =============
 @Composable
 private fun StatusSpeciesCard(
     status: CharacterStatus,
@@ -246,7 +246,6 @@ private fun StatusSpeciesCard(
     }
 }
 
-// ============= Quick Stats Grid =============
 @Composable
 private fun QuickStatsGrid(
     gender: String,
@@ -274,7 +273,6 @@ private fun QuickStatsGrid(
     }
 }
 
-// ============= Stat Card =============
 @Composable
 private fun StatCard(
     icon: ImageVector,
@@ -328,7 +326,6 @@ private fun StatCard(
     }
 }
 
-// ============= Location Card =============
 @Composable
 private fun LocationCard(
     icon: ImageVector,

@@ -36,6 +36,7 @@ fun SearchResultContent(
         contentPadding = PaddingValues(16.dp),
         verticalArrangement = Arrangement.spacedBy(12.dp)
     ) {
+
         // Search Query Header
         item {
             SearchHeader(
@@ -59,7 +60,6 @@ fun SearchResultContent(
             )
         }
 
-        // Loading More Indicator
         if (isLoadingMore) {
             item {
                 Box(

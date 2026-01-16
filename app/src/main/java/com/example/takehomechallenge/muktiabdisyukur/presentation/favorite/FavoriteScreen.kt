@@ -28,7 +28,6 @@ fun FavoriteScreen(
 ) {
     val uiState by viewModel.uiState.collectAsStateWithLifecycle()
 
-    // Load favorites saat screen pertama kali dibuka
     LaunchedEffect(Unit) {
         viewModel.loadFavorites()
     }
@@ -68,12 +67,11 @@ fun FavoriteScreen(
                 .padding(paddingValues)
         ) {
             when {
-                // Loading State
+
                 uiState.isLoading -> {
                     LoadingState(useShimmer = true)
                 }
 
-                // Error State
                 uiState.error != null -> {
                     ErrorState(
                         message = uiState.error ?: "Something went wrong",
@@ -81,7 +79,6 @@ fun FavoriteScreen(
                     )
                 }
 
-                // Empty State (no favorites yet)
                 uiState.favorites.isEmpty() -> {
                     EmptyState(
                         message = "No favorites yet",
@@ -89,7 +86,6 @@ fun FavoriteScreen(
                     )
                 }
 
-                // Success State with Favorites
                 else -> {
                     FavoriteContent(
                         favorites = uiState.favorites,
@@ -101,7 +97,6 @@ fun FavoriteScreen(
     }
 }
 
-// ============= Favorite Content Component =============
 @Composable
 private fun FavoriteContent(
     favorites: List<Character>,
@@ -112,7 +107,8 @@ private fun FavoriteContent(
         contentPadding = PaddingValues(16.dp),
         verticalArrangement = Arrangement.spacedBy(12.dp)
     ) {
-        // Header with count
+
+        // Header
         item {
             FavoriteHeader(count = favorites.size)
         }
@@ -134,7 +130,6 @@ private fun FavoriteContent(
     }
 }
 
-// ============= Favorite Header Component =============
 @Composable
 private fun FavoriteHeader(count: Int) {
     Column(

@@ -26,10 +26,8 @@ fun HomeScreen(
 ) {
     val uiState by viewModel.uiState.collectAsStateWithLifecycle()
     var searchQuery by remember { mutableStateOf("") }
-
     val listState = rememberLazyListState()
 
-    // Detect when user scrolls to bottom for pagination
     LaunchedEffect(listState) {
         snapshotFlow { listState.layoutInfo.visibleItemsInfo.lastOrNull()?.index }
             .collect { lastVisibleIndex ->
@@ -65,6 +63,7 @@ fun HomeScreen(
                 .fillMaxSize()
                 .padding(paddingValues)
         ) {
+
             // Search Bar Section
             SearchSection(
                 searchQuery = searchQuery,
@@ -77,12 +76,11 @@ fun HomeScreen(
 
             // Content Section
             when {
-                // Initial loading (first load)
+
                 uiState.isLoading && uiState.characters.isEmpty() -> {
                     LoadingState(useShimmer = true)
                 }
 
-                // Error & no data at all
                 uiState.error != null && uiState.characters.isEmpty() -> {
                     ErrorState(
                         message = uiState.error ?: "Something went wrong",
@@ -90,7 +88,6 @@ fun HomeScreen(
                     )
                 }
 
-                // Empty state (success but no result)
                 uiState.characters.isEmpty() -> {
                     EmptyState(
                         message = "No characters found",
@@ -98,7 +95,6 @@ fun HomeScreen(
                     )
                 }
 
-                // Success (with or without loading more)
                 else -> {
                     CharacterList(
                         characters = uiState.characters,
