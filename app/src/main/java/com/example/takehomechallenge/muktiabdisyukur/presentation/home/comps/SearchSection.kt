@@ -16,11 +16,16 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.text.input.ImeAction
+import androidx.compose.foundation.text.KeyboardActions
+import androidx.compose.foundation.text.KeyboardOptions
+
 
 @Composable
 fun SearchSection(
     searchQuery: String,
     onSearchQueryChange: (String) -> Unit,
+    onSearchSubmit: (String) -> Unit,
     onFavoriteClick: () -> Unit
 ) {
     Surface(
@@ -44,7 +49,7 @@ fun SearchSection(
                 placeholder = {
                     Text(
                         text = "Search characters...",
-                        color = Color(0xFF9CA3AF) // gray-400
+                        color = Color(0xFF9CA3AF)
                     )
                 },
                 leadingIcon = {
@@ -64,7 +69,16 @@ fun SearchSection(
                     unfocusedTextColor = Color(0xFF111827),
                     cursorColor = Color(0xFF6366F1)
                 ),
-                singleLine = true
+                singleLine = true,
+
+                keyboardOptions = KeyboardOptions(
+                    imeAction = ImeAction.Search
+                ),
+                keyboardActions = KeyboardActions(
+                    onSearch = {
+                        onSearchSubmit(searchQuery)
+                    }
+                )
             )
 
             // Favorite Button

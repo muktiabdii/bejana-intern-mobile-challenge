@@ -8,6 +8,7 @@ import com.example.takehomechallenge.muktiabdisyukur.domain.usecase.GetDetailCha
 import com.example.takehomechallenge.muktiabdisyukur.domain.usecase.SearchCharactersUseCase
 import com.example.takehomechallenge.muktiabdisyukur.presentation.detail.DetailCharacterViewModel
 import com.example.takehomechallenge.muktiabdisyukur.presentation.home.HomeScreenViewModel
+import com.example.takehomechallenge.muktiabdisyukur.presentation.search.SearchViewModel
 
 class ViewModelFactory(
     private val getCharactersUseCase: GetCharactersUseCase,
@@ -27,6 +28,10 @@ class ViewModelFactory(
 
             modelClass.isAssignableFrom(DetailCharacterViewModel::class.java) -> {
                 DetailCharacterViewModel(getDetailCharacterUseCase) as T
+            }
+
+            modelClass.isAssignableFrom(SearchViewModel::class.java) -> {
+                SearchViewModel(searchCharactersUseCase) as T
             }
 
             else -> throw IllegalArgumentException("Unknown ViewModel class: ${modelClass.name}")

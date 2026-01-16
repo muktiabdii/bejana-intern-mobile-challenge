@@ -21,6 +21,7 @@ fun HomeScreen(
     viewModel: HomeScreenViewModel,
     onFavoriteClick: () -> Unit,
     onCharacterClick: (Character) -> Unit,
+    onNavigateToSearch: (String) -> Unit,
     modifier: Modifier = Modifier
 ) {
     val uiState by viewModel.uiState.collectAsStateWithLifecycle()
@@ -68,7 +69,10 @@ fun HomeScreen(
             SearchSection(
                 searchQuery = searchQuery,
                 onSearchQueryChange = { searchQuery = it },
-                onFavoriteClick = onFavoriteClick
+                onFavoriteClick = onFavoriteClick,
+                onSearchSubmit = { query ->
+                    onNavigateToSearch(query)
+                }
             )
 
             // Content Section

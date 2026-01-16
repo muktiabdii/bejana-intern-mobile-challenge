@@ -28,6 +28,8 @@ import com.example.takehomechallenge.muktiabdisyukur.presentation.detail.DetailC
 import com.example.takehomechallenge.muktiabdisyukur.presentation.detail.DetailCharacterViewModel
 import com.example.takehomechallenge.muktiabdisyukur.presentation.home.HomeScreen
 import com.example.takehomechallenge.muktiabdisyukur.presentation.home.HomeScreenViewModel
+import com.example.takehomechallenge.muktiabdisyukur.presentation.search.SearchScreen
+import com.example.takehomechallenge.muktiabdisyukur.presentation.search.SearchViewModel
 import com.example.takehomechallenge.muktiabdisyukur.ui.theme.TakeHomeChallengeTheme
 
 class MainActivity : ComponentActivity() {
@@ -66,6 +68,11 @@ class MainActivity : ComponentActivity() {
                                 navController.navigate(
                                     "${NavDestination.CHARACTER_DETAIL_ROUTE}/${character.id}"
                                 )
+                            },
+                            onNavigateToSearch = { query ->
+                                navController.navigate(
+                                    "${NavDestination.SEARCH_ROUTE}/$query"
+                                )
                             }
                         )
                     }
@@ -89,6 +96,32 @@ class MainActivity : ComponentActivity() {
                             characterId = characterId,
                             onBackClick = { navController.popBackStack() },
                             onFavoriteClick = { }
+                        )
+                    }
+
+                    composable(
+                        route = NavDestination.SEARCH,
+                        arguments = listOf(
+                            navArgument(NavDestination.SEARCH_QUERY_ARG) {
+                                type = NavType.StringType
+                            }
+                        )
+                    ) { backStackEntry ->
+
+                        val viewModel : SearchViewModel = viewModel(factory = viewModelFactory)
+                        val searchQuery =
+                            backStackEntry.arguments?.getString(NavDestination.SEARCH_QUERY_ARG)
+                                ?: return@composable
+
+                        SearchScreen(
+                            query = searchQuery,
+                            viewModel = viewModel,
+                            onBackClick = { navController.popBackStack() },
+                            onCharacterClick = { character ->
+                                navController.navigate(
+                                    "${NavDestination.CHARACTER_DETAIL_ROUTE}/${character.id}"
+                                )
+                            }
                         )
                     }
                 }
