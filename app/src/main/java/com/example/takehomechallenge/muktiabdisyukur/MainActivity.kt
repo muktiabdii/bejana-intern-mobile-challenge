@@ -11,37 +11,58 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.tooling.preview.Preview
+import androidx.lifecycle.viewmodel.compose.viewModel
+import androidx.navigation.compose.NavHost
+import androidx.navigation.compose.composable
+import androidx.navigation.compose.rememberNavController
+import com.example.takehomechallenge.muktiabdisyukur.data.remote.api.RickMortyApiService
+import com.example.takehomechallenge.muktiabdisyukur.data.remote.network.RetrofitClient
+import com.example.takehomechallenge.muktiabdisyukur.data.repository.CharacterRepositoryImpl
+import com.example.takehomechallenge.muktiabdisyukur.di.ViewModelFactory
+import com.example.takehomechallenge.muktiabdisyukur.domain.usecase.GetCharactersUseCase
+import com.example.takehomechallenge.muktiabdisyukur.domain.usecase.GetDetailCharacterUseCase
+import com.example.takehomechallenge.muktiabdisyukur.domain.usecase.SearchCharactersUseCase
+import com.example.takehomechallenge.muktiabdisyukur.presentation.home.HomeScreen
+import com.example.takehomechallenge.muktiabdisyukur.presentation.home.HomeScreenViewModel
 import com.example.takehomechallenge.muktiabdisyukur.ui.theme.TakeHomeChallengeTheme
 
 class MainActivity : ComponentActivity() {
+
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-        enableEdgeToEdge()
+
+        val apiService = RetrofitClient.retrofit.create(RickMortyApiService::class.java)
+        val characterRepo = CharacterRepositoryImpl(apiService)
+
+        val getCharactersUseCase = GetCharactersUseCase(characterRepo)
+        val getDetailCharacterUseCase = GetDetailCharacterUseCase(characterRepo)
+        val searchCharactersUseCase = SearchCharactersUseCase(characterRepo)
+
+        val viewModelFactory = ViewModelFactory(
+            getCharactersUseCase,
+            getDetailCharacterUseCase,
+            searchCharactersUseCase
+        )
+
         setContent {
             TakeHomeChallengeTheme {
-                Scaffold(modifier = Modifier.fillMaxSize()) { innerPadding ->
-                    Greeting(
-                        name = "Android",
-                        modifier = Modifier.padding(innerPadding)
-                    )
+                val navController = rememberNavController()
+
+                NavHost(
+                    navController = navController,
+                    startDestination = NavDestination.HOME
+                ) {
+
+                    composable(NavDestination.HOME) {
+                        val viewModel: HomeScreenViewModel = viewModel(factory = viewModelFactory)
+                        HomeScreen(
+                            viewModel = viewModel,
+                            onFavoriteClick = {  },
+                            onCharacterClick = { }
+                        )
+                    }
                 }
             }
         }
-    }
-}
-
-@Composable
-fun Greeting(name: String, modifier: Modifier = Modifier) {
-    Text(
-        text = "Hello $name!",
-        modifier = modifier
-    )
-}
-
-@Preview(showBackground = true)
-@Composable
-fun GreetingPreview() {
-    TakeHomeChallengeTheme {
-        Greeting("Android")
     }
 }

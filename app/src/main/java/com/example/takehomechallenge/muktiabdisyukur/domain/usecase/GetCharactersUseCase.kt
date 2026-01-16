@@ -1,8 +1,10 @@
 package com.example.takehomechallenge.muktiabdisyukur.domain.usecase
 
 import com.example.takehomechallenge.muktiabdisyukur.domain.repository.CharacterRepository
+import com.example.takehomechallenge.muktiabdisyukur.domain.model.Character
 
 class GetCharactersUseCase(private val repository: CharacterRepository) {
-    suspend operator fun invoke(page: Int) =
-        repository.getCharacters(page)
+    suspend operator fun invoke(page: Int): Result<List<Character>> {
+        return repository.getCharacters(page)
+    }
 }

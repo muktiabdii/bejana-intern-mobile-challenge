@@ -1,0 +1,30 @@
+package com.example.takehomechallenge.muktiabdisyukur.di
+
+import androidx.lifecycle.ViewModel
+import androidx.lifecycle.ViewModelProvider
+import androidx.lifecycle.viewmodel.CreationExtras
+import com.example.takehomechallenge.muktiabdisyukur.domain.usecase.GetCharactersUseCase
+import com.example.takehomechallenge.muktiabdisyukur.domain.usecase.GetDetailCharacterUseCase
+import com.example.takehomechallenge.muktiabdisyukur.domain.usecase.SearchCharactersUseCase
+import com.example.takehomechallenge.muktiabdisyukur.presentation.home.HomeScreenViewModel
+
+class ViewModelFactory(
+    private val getCharactersUseCase: GetCharactersUseCase,
+    private val getDetailCharacterUseCase: GetDetailCharacterUseCase,
+    private val searchCharactersUseCase: SearchCharactersUseCase
+): ViewModelProvider.Factory {
+
+    @Suppress("UNCHECKED_CAST")
+    override fun <T: ViewModel> create(
+        modelClass: Class<T>,
+        extras: CreationExtras
+    ): T {
+        return when {
+            modelClass.isAssignableFrom(HomeScreenViewModel::class.java) -> {
+                HomeScreenViewModel(getCharactersUseCase) as T
+            }
+
+            else -> throw IllegalArgumentException("Unknown ViewModel class: ${modelClass.name}")
+        }
+    }
+}

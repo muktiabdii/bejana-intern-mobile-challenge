@@ -26,6 +26,7 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import coil.compose.AsyncImage
+import com.example.takehomechallenge.muktiabdisyukur.domain.model.CharacterStatus
 
 @Composable
 fun CharacterCard(
@@ -33,13 +34,13 @@ fun CharacterCard(
     name: String,
     species: String,
     gender: String,
-    status: String,
+    status: CharacterStatus,
     modifier: Modifier = Modifier,
     onClick: () -> Unit = {}
 ) {
-    val statusColor = when (status.lowercase()) {
-        "alive" -> Color(0xFF4CAF50)
-        "dead" -> Color(0xFFF44336)
+    val statusColor = when (status) {
+        CharacterStatus.ALIVE -> Color(0xFF4CAF50)
+        CharacterStatus.DEAD -> Color(0xFFF44336)
         else -> Color(0xFF9E9E9E)
     }
 
@@ -105,7 +106,7 @@ fun CharacterCard(
                                 .background(statusColor, CircleShape)
                         )
                         Text(
-                            text = status,
+                            text = status.name,
                             style = MaterialTheme.typography.labelSmall,
                             color = statusColor,
                             fontWeight = FontWeight.Medium
