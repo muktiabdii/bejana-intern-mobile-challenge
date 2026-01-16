@@ -6,6 +6,7 @@ import androidx.lifecycle.viewmodel.CreationExtras
 import com.example.takehomechallenge.muktiabdisyukur.domain.usecase.GetCharactersUseCase
 import com.example.takehomechallenge.muktiabdisyukur.domain.usecase.GetDetailCharacterUseCase
 import com.example.takehomechallenge.muktiabdisyukur.domain.usecase.SearchCharactersUseCase
+import com.example.takehomechallenge.muktiabdisyukur.presentation.detail.DetailCharacterViewModel
 import com.example.takehomechallenge.muktiabdisyukur.presentation.home.HomeScreenViewModel
 
 class ViewModelFactory(
@@ -22,6 +23,10 @@ class ViewModelFactory(
         return when {
             modelClass.isAssignableFrom(HomeScreenViewModel::class.java) -> {
                 HomeScreenViewModel(getCharactersUseCase) as T
+            }
+
+            modelClass.isAssignableFrom(DetailCharacterViewModel::class.java) -> {
+                DetailCharacterViewModel(getDetailCharacterUseCase) as T
             }
 
             else -> throw IllegalArgumentException("Unknown ViewModel class: ${modelClass.name}")
