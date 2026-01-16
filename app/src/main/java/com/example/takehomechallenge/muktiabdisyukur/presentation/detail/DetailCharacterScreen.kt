@@ -63,7 +63,7 @@ fun DetailCharacterScreen(
     ) { paddingValues ->
         when {
             uiState.isLoading -> {
-                LoadingState()
+                LoadingState(useShimmer = false)
             }
 
             uiState.error != null -> {

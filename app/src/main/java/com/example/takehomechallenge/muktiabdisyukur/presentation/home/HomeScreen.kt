@@ -79,7 +79,7 @@ fun HomeScreen(
             when {
                 // Initial loading (first load)
                 uiState.isLoading && uiState.characters.isEmpty() -> {
-                    LoadingState()
+                    LoadingState(useShimmer = true)
                 }
 
                 // Error & no data at all
